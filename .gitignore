@@ -1,0 +1,14 @@
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.run.xml
+*.synctex.gz
+tmp/
+.DS_Store
+
+# Documents intentionally kept out of this CV repository
+MiaoYuchen_Personal_Statement.*
+SHTU*.pdf

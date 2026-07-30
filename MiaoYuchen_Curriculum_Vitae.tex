@@ -1,0 +1,219 @@
+% Document class and font size
+\documentclass[a4paper,9pt]{extarticle}
+
+% Packages
+\usepackage{geometry} % For page margins
+\geometry{a4paper, margin=0.9in} % Set paper size and margins
+\usepackage{titlesec} % For section title formatting
+\usepackage{enumitem} % For itemized list formatting
+\usepackage[hidelinks]{hyperref} % Keep hyperlinks clickable without visible borders
+\usepackage{setspace}
+\usepackage{tabularx}
+\usepackage[numbers,sort&compress]{natbib}
+
+
+% Formatting
+\setlist{noitemsep} % Removes item separation
+\titleformat{\section}{\large\bfseries}{\thesection}{1em}{}[\titlerule] % Section title format
+\titlespacing*{\section}{0pt}{\baselineskip}{\baselineskip} % Section title spacing
+
+% Reusable CV layout primitives. These replace hand-tuned spaces and hyphens
+% while preserving the original left/right alignment and compact rhythm.
+\newcommand{\cvdatedline}[2]{%
+	\noindent\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedleft\arraybackslash}p{0.27\textwidth}@{}}
+		#1 & \textit{#2}
+	\end{tabularx}%
+}
+
+\newcommand{\cvwidedatedline}[2]{%
+	\noindent\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedleft\arraybackslash}p{0.40\textwidth}@{}}
+		#1 & \textit{#2}
+	\end{tabularx}%
+}
+
+\newenvironment{cvitems}{%
+	\begin{itemize}[label={-},leftmargin=1em,labelsep=0.45em,topsep=0pt,itemsep=0pt,parsep=0pt,partopsep=0pt,
+		before=\vspace{-0.65\baselineskip},after=\vspace{0.65\baselineskip}]
+}{%
+	\end{itemize}
+}
+
+% Begin document
+\begin{document}
+	\onehalfspacing
+	
+	% Disable page numbers
+	\pagestyle{empty}
+	
+	% Header
+	\begin{center}
+		\textbf{\Large Yu-Chen Miao }\\[3pt] % Name
+		% \textbf{Curriculum Vitae}\\[1pt] % Optional CV label
+		% Born in Suzhou, China\\ % Low relevance for an academic CV
+		\href{mailto:miaoyuchen26@stu.pku.edu.cn}{miaoyuchen26@stu.pku.edu.cn}\\
+		(+86) 152-5049-4188 | (+1) 510-833-4387\\ \href{https://www.linkedin.com/in/yuchenmiao}{https://www.linkedin.com/in/yuchenmiao}%|		\href{https://orcid.org/0009-0000-9761-9157}{https://orcid.org/0009-0000-9761-9157}
+	\end{center}
+	
+	%------------------------
+	
+	\section*{EDUCATION}
+	
+	% Optional future entry: Peking University, Beijing, China -- Sep 2026--Present.
+	% Ph.D. Student in Chemical Biology, Center for Life Sciences,
+	% Academy for Advanced Interdisciplinary Studies.
+	
+	\cvdatedline{\textbf{ShanghaiTech University, Shanghai, China}}{Sep 2022--Jun 2026}\\
+	\textit{B.S. in Chemistry, School of Physical Science and Technology} \\ 
+	GPA: 3.62/4.00\\
+	B.S. Thesis: \textit{Investigation into the Synergistic Catalysis of
+	Heterogeneous Catalysis and Transition Metals}\\
+%	\textit{Core Courses:} \\
+%	First year: 
+%	General Chemistry I (A+), General Chemistry II (A+)\\
+%	Second year: 
+%	Organic Chemistry I (A), Organic Chemistry II (A),
+%	Inorganic Chemistry (A), Physical Chemistry I (A-), Radical Chemistry (A),
+%	Modern Catalytic Systems and Polymer Synthesis (A+)\\
+	
+	\cvdatedline{\textbf{University of California, Berkeley, CA, United States}}{Aug 2024--May 2025}\\
+	\textit{Exchange Student, Berkeley Biosciences Study Abroad (BBSA) Program} \\
+%	\textit{Core Courses:}\\
+%	Third year:
+%	 Biophysical Chemistry (A+),
+%	Therapeutics Discovery and Development (A)\\
+	
+	%------------------------
+	
+	\section*{RESEARCH EXPERIENCE}
+	
+	\cvdatedline{\textbf{Huang Research Group}}{Mar 2023--Jun 2026}\\
+	\textit{School of Physical Science and Technology, ShanghaiTech University} \\
+	
+	\noindent\textit{Mentored by Dr. Ying Zhang.}\\
+	\begin{cvitems}
+		\item Reproduced, established, and scaled up synthetic routes under investigation.
+		\item Monitored reaction progress using TLC, NMR, HPLC, and GC-MS.
+		\item Characterized products by \textsuperscript{1}H and \textsuperscript{13}C NMR spectroscopy.
+	\end{cvitems}
+
+	
+	\noindent Project: Exploration of a COF/transition-metal dual-catalytic system\\%title name
+	\begin{cvitems}
+		\item Synthesized covalent organic frameworks (COFs) for use as photocatalysts in transition-metal-catalyzed reactions.
+		\item Screened reaction conditions for nickel- and chromium-catalyzed reactions.
+		\item Conducted a literature review on chromium-catalyzed transformations under photoredox conditions.
+	\end{cvitems}
+	
+		
+	\cvdatedline{\textbf{Sarpong Group}}{Sep 2024--May 2025}\\
+	\textit{College of Chemistry, University of California, Berkeley}\\
+	
+	\noindent\textit{Mentored by Dr. Giedre Sirvinskaite.}\\
+	\noindent
+	Project: Unified total syntheses of 6--7--5 hamigeran natural products.\\
+	\begin{cvitems}
+		\item Developed a scalable two-step synthesis of 2-bromo-6-methoxy-4-methylphenol from vanillin.
+		\item Performed multistep syntheses on milligram-to-multigram scales.
+		\item Scaled up a seven-step synthesis toward a natural product, providing 600 mg of an advanced intermediate.
+		\item Prepared and presented biweekly progress reports.
+	\end{cvitems}
+
+	%------------------------
+	
+	% PUBLICATION: entries continue to come from mypubs.bib.
+	\section*{PUBLICATIONS}
+	\begingroup
+	% natbib inserts its own ``References'' section through \bibsection.
+	% Suppress it so only the explicit PUBLICATION heading and rule remain.
+	\renewcommand{\bibsection}{}
+	\nocite{*}
+	\bibliographystyle{unsrt}
+	\bibliography{mypubs}
+	\endgroup
+	
+	\newpage
+	%------------------------
+	\section*{AWARDS AND SCHOLARSHIPS}
+	
+	\cvdatedline{Outstanding Graduate, ShanghaiTech University}{Jun 2026}
+	\cvdatedline{Outstanding Teaching Assistant, ShanghaiTech University}{May 2026}
+	\cvdatedline{Grand Prize, 19th Shanghai College Student Chemistry Experiment Competition}{Nov 2025}
+	\cvdatedline{Outstanding Student of the 2023--2024 Academic Year, ShanghaiTech University\newline
+		\textit{for outstanding academic achievement and overall performance}}{Dec 2024}
+	\cvdatedline{Double First-Class Initiative Scholarship, ShanghaiTech University\newline
+		\textit{awarded for undergraduate research on ``Exploration of a co-catalysis system of COFs and transition metals''}}{Jun 2024}
+	\cvdatedline{Future Materials Innovation Program Scholarship, ShanghaiTech University\newline
+		\textit{supporting a one-year exchange at the University of California, Berkeley}}{Jun 2024}
+	\cvdatedline{Second Prize, China Undergraduate Mathematical Contest in Modeling}{Nov 2023}
+	% Optional: Outstanding Member of Student Union, ShanghaiTech University -- Sep 2023
+	\cvdatedline{First Prize, 35th Chinese Chemical Olympiad}{Nov 2021}
+	\cvdatedline{First Prize, 34th Chinese Chemical Olympiad}{Nov 2020}
+	
+	%------------------------
+	
+	\section*{EXPERIENCE}
+	
+	\textbf{R\&D Intern, Eccogene} \\
+	\cvwidedatedline{In Vivo Pharmacology}{Jun 2026--Present (expected Aug 2026)}\\
+	\begin{cvitems}
+		\item Maintain and handle mice and rats for in vivo pharmacology studies.
+		\item Administer test compounds according to study protocols.
+		\item Perform necropsies and collect tissue samples for downstream analysis.
+	\end{cvitems}
+	
+	\noindent\textbf{Teaching Assistant, School of Physical Science and Technology} \\
+	\cvdatedline{\textit{College Chemistry; Instructor: Dr. Yi-Fan Huang}}{Sep 2025--Jan 2026}\\
+	\cvdatedline{\textit{General Chemistry II; Instructor: Dr. Jia-Jun Yan}}{Mar 2026--Jul 2026}\\
+	
+	\noindent\textbf{Administrative Assistant, Office of Undergraduate Admissions} \\
+	\cvdatedline{\textit{ShanghaiTech University}}{Oct 2023--Jul 2026}\\
+	\begin{cvitems}
+		\item Developed an undergraduate admissions chatbot using a retrieval-augmented generation (RAG) framework with DeepSeek-V4-Flash and ChatGPT 5.5.
+		\item Deployed the chatbot on a personal website and as a QQ bot for prospective students and parents, significantly improving Q\&A efficiency in the applicant community.
+	\end{cvitems}
+	
+	% OPTIONAL CONTENT (retained in plain text for easy restoration)
+	% Member of Student Union -- Department of Organization and Liaison,
+	% ShanghaiTech University Student Union -- Sep 2022--Jul 2024.
+	% Outstanding Member of ShanghaiTech University Student Union.
+	%
+	% Volunteer service:
+	% 2025 Shanghai International Marathon -- Nov 2025.
+	% 2025 ShanghaiTech Campus Open Day -- Jun 2025.
+	% 2024 ShanghaiTech Campus Open Day -- Jun 2024.
+	% Shanghai Library East Hall -- Jun 2024.
+	% 2023 Shanghai International Marathon -- Nov 2023.
+	% Shanghai Astronomy Museum -- Sep 2023; served as an exhibition guide.
+	% 2023 ShanghaiTech Campus Open Day -- Jun 2023.
+	%
+	% Social Practice:
+	% Team Leader, Shanghai, China -- Jul 2024. Researched the new-energy
+	% automobile industry; received an award for outstanding activities.
+	% Group Leader, Hubei, China -- Jul 2023. Researched rural healthcare,
+	% focusing on medical policy and local water quality.
+	
+	%------------------------
+	
+	\section*{SKILLS}
+	
+	\noindent
+	Languages: Mandarin (native), English (advanced), Japanese (basic)\\
+	\noindent
+	Language Test: TOEFL iBT 101 (Apr 2025)\\
+	% Duolingo 125 (Jan 2024) % Older and superseded by the TOEFL result
+	\noindent
+	Computational Tools: Python, \LaTeX, MATLAB, Mathematica\\
+	% Vibe Coding % Too informal for an academic CV
+	\noindent
+	Experimental Skills: Organic synthesis, multistep synthesis, chromatography, Schlenk techniques, solvent purification systems, glovebox operation, syringe pumps\\
+	\noindent
+	Chemical Software: MestReNova, ChemDraw, Gaussian, Signal Notebook\\
+	\noindent
+	Instrumental Analysis: \textsuperscript{1}H and \textsuperscript{13}C NMR, HPLC, GC-MS, HRMS, IR, XRD
+	\noindent
+	
+	
+	%------------------------
+	
+	% End document
+\end{document}

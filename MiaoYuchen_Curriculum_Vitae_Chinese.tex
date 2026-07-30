@@ -1,0 +1,163 @@
+% Document class and font size
+\documentclass[a4paper,9pt]{extarticle}
+
+% Packages
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\usepackage{geometry}
+\geometry{a4paper, margin=0.9in}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{setspace}
+\usepackage{tabularx}
+
+% Fonts: Chinese headings in Heiti, body text in DengXian.
+% Italic faces deliberately map to upright faces so Chinese text is never slanted.
+\setmainfont[
+	Path=/Applications/Microsoft Word.app/Contents/Resources/DFonts/,
+	UprightFont=Deng.ttf,
+	BoldFont=Dengb.ttf,
+	ItalicFont=Deng.ttf,
+	BoldItalicFont=Dengb.ttf
+]{Deng}
+\setCJKmainfont[
+	Path=/Applications/Microsoft Word.app/Contents/Resources/DFonts/,
+	UprightFont=Deng.ttf,
+	BoldFont=Dengb.ttf,
+	ItalicFont=Deng.ttf,
+	BoldItalicFont=Dengb.ttf
+]{Deng}
+\newCJKfontfamily\heiti{Heiti SC}
+
+% Formatting
+\setlist{noitemsep}
+\titleformat{\section}{\heiti\bfseries\large}{\thesection}{1em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{\baselineskip}{\baselineskip}
+
+% Reusable CV layout primitives matching the English CV.
+\newcommand{\cvdatedline}[2]{%
+	\noindent\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedleft\arraybackslash}p{0.27\textwidth}@{}}
+		#1 & #2
+	\end{tabularx}%
+}
+
+\newcommand{\cvwidedatedline}[2]{%
+	\noindent\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedleft\arraybackslash}p{0.40\textwidth}@{}}
+		#1 & #2
+	\end{tabularx}%
+}
+
+\newenvironment{cvitems}{%
+	\begin{itemize}[label={-},leftmargin=1em,labelsep=0.45em,topsep=0pt,itemsep=0pt,parsep=0pt,partopsep=0pt,
+		before=\vspace{-0.65\baselineskip},after=\vspace{0.65\baselineskip}]
+}{%
+	\end{itemize}
+}
+
+\begin{document}
+	\onehalfspacing
+	\pagestyle{empty}
+
+	% Header
+	\begin{center}
+		{\heiti\bfseries\Large 缪宇辰}\\[3pt]
+		\href{mailto:miaoyuchen26@stu.pku.edu.cn}{miaoyuchen26@stu.pku.edu.cn}\\
+		(+86) 152-5049-4188 | (+1) 510-833-4387\\
+		\href{https://www.linkedin.com/in/yuchenmiao}{https://www.linkedin.com/in/yuchenmiao}
+	\end{center}
+
+	\section*{教育背景}
+
+	\cvdatedline{\textbf{上海科技大学，中国上海}}{2022年9月--2026年6月}\\
+	物理科学与技术学院，化学专业理学学士\\
+	GPA：3.62/4.00\\
+	本科毕业论文：《异相催化与过渡金属协同催化研究》\\
+
+	\cvdatedline{\textbf{加利福尼亚大学伯克利分校，美国加利福尼亚州伯克利}}{2024年8月--2025年5月}\\
+	交换生，Berkeley Biosciences Study Abroad（BBSA）项目\\
+
+	\section*{科研经历}
+
+	\cvdatedline{\textbf{黄焕明课题组}}{2023年3月--2026年6月}\\
+	上海科技大学物理科学与技术学院\\
+
+	\noindent 与张莹博士合作。\\
+	\begin{cvitems}
+		\item 协助课题组成员复现、建立并放大所研究的合成路线。
+		\item 使用 TLC、NMR、HPLC 和 GC-MS 监测反应过程。
+		\item 使用 \textsuperscript{1}H NMR 和 \textsuperscript{13}C NMR 对产物进行表征。
+	\end{cvitems}
+
+	\noindent 项目：《COFs 与过渡金属协同催化体系的探索》\\
+	\begin{cvitems}
+		\item 合成共价有机框架（COFs），并将其作为过渡金属催化反应中的光催化剂。
+		\item 对镍催化和铬催化反应进行条件筛选。
+		\item 撰写关于光氧化还原条件下铬催化转化反应的文献综述。
+	\end{cvitems}
+
+	\cvdatedline{\textbf{Sarpong 课题组}}{2024年9月--2025年5月}\\
+	加利福尼亚大学伯克利分校化学院\\
+
+	\noindent 与 Giedre Sirvinskaite 博士合作。\\
+	\noindent 项目：《6--7--5 稠环 hamigeran 天然产物的统一全合成》\\
+	\begin{cvitems}
+		\item 发展了从香草醛出发、两步规模化合成 2-bromo-6-methoxy-4-methylphenol 的路线。
+		\item 开展了从毫克级到多克级的多步合成。
+		\item 将一条面向天然产物的七步合成路线放大，获得 600 mg 高级中间体。
+		\item 每两周准备并汇报一次研究进展。
+	\end{cvitems}
+
+	\section*{发表论文}
+	\begingroup\raggedright
+	\noindent[1]\quad \textbf{Yu-Chen Miao}, Hang Qi, Huan-Ming Huang. Recent advances in enantioselective transformations enabled by synergistic photoredox/chromium catalysis. \href{https://doi.org/10.6023/cjoc202512018}{《有机化学》, 46(4):1481, 2026.}\par
+	\endgroup
+
+	\newpage
+
+	\section*{荣誉与奖学金}
+
+	\cvdatedline{上海科技大学优秀毕业生}{2026年6月}
+	\cvdatedline{上海科技大学物理科学与技术学院优秀助教}{2026年5月}
+	\cvdatedline{第十九届上海市大学生化学实验竞赛特等奖}{2025年11月}
+	\cvdatedline{2023--2024 学年上海科技大学优秀学生\newline
+		因学业成绩与综合表现优秀获评}{2024年12月}
+	\cvdatedline{上海科技大学“双一流”建设专项奖学金\newline
+		资助本科生科研项目《COFs 与过渡金属协同催化体系的探索》}{2024年6月}
+	\cvdatedline{上海科技大学“未来材料创新班”国际交流项目奖学金\newline
+		资助赴加利福尼亚大学伯克利分校进行一学年交流学习}{2024年6月}
+	\cvdatedline{中国大学生数学建模竞赛二等奖}{2023年11月}
+	\cvdatedline{第 35 届中国化学奥林匹克竞赛一等奖}{2021年11月}
+	\cvdatedline{第 34 届中国化学奥林匹克竞赛一等奖}{2020年11月}
+
+	\section*{经历}
+
+	\noindent\textbf{研发实习生，诚益生物}\\
+	\cvwidedatedline{体内药理}{2026年6月至今（预计2026年8月结束）}\\
+	\begin{cvitems}
+		\item 负责小鼠和大鼠的饲养及实验操作，开展体内药理研究。
+		\item 按照研究方案对实验动物给予受试化合物。
+		\item 实施动物剖检并采集组织样本，用于后续分析。
+	\end{cvitems}
+
+	\noindent\textbf{助教，物理科学与技术学院}\\
+	\cvdatedline{大学化学；任课教师：黄逸凡博士}{2025年9月--2026年1月}\\
+	\cvdatedline{普通化学 II；任课教师：严佳骏博士}{2026年3月--2026年7月}\\
+
+	\noindent\textbf{本科招生办公室助管}\\
+	\cvdatedline{上海科技大学}{2023年10月--2026年7月}\\
+	\begin{cvitems}
+		\item 基于检索增强生成（RAG）框架，使用 DeepSeek-V4-Flash 和 ChatGPT 5.5 开发本科招生问答机器人。
+		\item 将机器人部署于个人网站及 QQ，为考生和家长提供咨询服务，显著提升招生群体中的问答效率。
+	\end{cvitems}
+
+	\section*{技能}
+
+	\noindent 语言：普通话（母语），英语（熟练），日语（基础）\\
+	\noindent 语言考试：托福 iBT 101（2025年4月）\\
+	\noindent 计算工具：Python，\LaTeX，MATLAB，Mathematica\\
+	\noindent 实验技能：有机合成、多步合成、色谱分离、Schlenk 技术、溶剂纯化系统、手套箱操作、注射泵\\
+	\noindent 化学软件：MestReNova，ChemDraw，Gaussian，Signal Notebook\\
+	\noindent 仪器分析：\textsuperscript{1}H 和 \textsuperscript{13}C NMR、HPLC、GC-MS、HRMS、IR、XRD
+
+\end{document}
